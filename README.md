@@ -24,8 +24,8 @@ Built entirely in Python, running locally without relying on any external or clo
 
 **1. Clone the repository**
 ```bash
-git clone <your-repo-link>
-cd ara
+git clone https://github.com/Meshal3623/arabic-ocr-vocalization.git
+cd arabic-ocr-vocalization
 ```
 
 **2. Create a virtual environment (Optional but recommended)**
@@ -39,9 +39,13 @@ source venv/bin/activate  # On Windows use: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**4. Add Font and Audio Assets**
-- Place your `simpo.ttf` font file inside `assets/fonts/` (required if you want to rerun `generate_data.py`).
-- Make sure your pre-recorded audio chunk mapping (0.mp3, 100.mp3, etc.) is located sequentially in the `num/` directory as expected by `audio_engine.py`.
+**4. Generate Synthetic Audio Assets**
+To avoid privacy issues with distributing personal voice recordings, this repository generates exactly matched Arabic word audio files using Google Text-to-Speech (gTTS). Run the following script once before starting the app to generate the `num/` folder contents:
+```bash
+python generate_audio.py
+```
+
+*(Optional: Place the `simpo.ttf` font file inside `assets/fonts/` if you intend to rerun the synthetic dataset generator `generate_data.py`).*
 
 ## Running the Application
 
