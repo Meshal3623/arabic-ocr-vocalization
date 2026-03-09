@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+arabic_digit_dataset_final/
+*.mp3
+# We will keep simplified_arabic_digit_model.h5 since it's only 2.7MB and needed for the app to run without training
